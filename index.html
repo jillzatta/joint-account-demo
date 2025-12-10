@@ -198,10 +198,11 @@
             });
             
             // Extract account number from the Joint Account KObject
-            if (context && context.custom) {
-                accountNumber = context.custom.accountNumberStr || 
-                               context.custom.accountNumber;
-            }
+if (context && context['kobject.joint_account']) {
+    const jointAccount = context['kobject.joint_account'];
+    accountNumber = jointAccount.attributes?.custom?.accountNumberStr || 
+                   jointAccount.attributes?.custom?.accountNumber;
+}
             
             console.log('Account Number:', accountNumber);
             
